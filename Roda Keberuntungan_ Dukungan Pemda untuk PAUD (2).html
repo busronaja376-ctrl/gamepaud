@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roda Keberuntungan: Dukungan Pemda untuk PAUD</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--ink:#14213d;--card:#fff;--line:#d5dcea;--muted:#55627f;--accent:#e8590c;--ok:#2b8a3e;--no:#c92a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--ink:#eef2fb;--card:#17223a;--line:#2b3a5a;--muted:#9fb0d1;--accent:#ff922b;--ok:#69db7c;--no:#ff8787}}
+:root[data-theme="dark"]{--bg:#0e1626;--ink:#eef2fb;--card:#17223a;--line:#2b3a5a;--muted:#9fb0d1;--accent:#ff922b;--ok:#69db7c;--no:#ff8787}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:16px;line-height:1.5}
+h1,h2,.fr{font-family:"Fredoka","Trebuchet MS",sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 4px;line-height:1.15}
+.sub{margin:0 0 18px;color:var(--muted)}
+.grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:820px){.grid{grid-template-columns:1.2fr 1fr;align-items:start}}
+.stage{position:relative;width:100%;max-width:480px;margin:0 auto;aspect-ratio:1}
+#wheel{width:100%;height:100%;border-radius:50%;transition:transform 5s cubic-bezier(.12,.7,.1,1);box-shadow:0 0 0 8px var(--ink),0 10px 30px rgba(0,0,0,.25)}
+.ptr{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:34px solid var(--accent);filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));z-index:2}
+#spin{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;border:5px solid var(--ink);background:var(--accent);color:#fff;font:700 clamp(1rem,4vw,1.4rem) "Fredoka",sans-serif;cursor:pointer;z-index:2}
+#spin:disabled{opacity:.6;cursor:wait}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 10px;font-size:1.2rem}
+#teams{display:grid;grid-template-columns:1fr 1fr;gap:6px}.team{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:10px;border:2px solid transparent}
+.team.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.team input{flex:1;min-width:0;font:700 1rem "Nunito",sans-serif;background:transparent;color:var(--ink);border:0;border-bottom:1px dashed var(--line)}
+.score{font:700 1.4rem "Fredoka",sans-serif;min-width:3ch;text-align:right}
+.turn{margin:8px 0 0;color:var(--muted)}
+.ghost{margin-top:12px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+dialog{border:0;border-radius:18px;padding:0;max-width:560px;width:calc(100% - 28px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(5,10,25,.65)}
+.hd{padding:14px 20px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.hd h2{margin:0;font-size:1.4rem}
+#timer{font:700 1.8rem "Fredoka",sans-serif}
+.bd{padding:18px 20px 20px}
+#tag{display:inline-block;font:700 .8rem "Fredoka",sans-serif;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);border-radius:20px;padding:2px 12px;margin-bottom:8px;color:var(--muted)}#q{font-size:1.2rem;font-weight:700;margin:0 0 14px}
+#ans{display:none;background:color-mix(in srgb,var(--ok) 14%,transparent);border-left:5px solid var(--ok);padding:10px 14px;border-radius:8px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.b{flex:1;min-width:110px;border:0;border-radius:10px;padding:12px;font:700 1rem "Nunito",sans-serif;cursor:pointer;color:#fff;background:var(--ink)}
+.b.ok{background:#2b8a3e}.b.no{background:#c92a2a}.b.rv{background:#1c5fd1}
+#res{display:none}
+@media(prefers-reduced-motion:reduce){#wheel{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<main>
+<h1>Roda Keberuntungan: Dukungan Pemda untuk PAUD</h1>
+<p class="sub">Putar roda dan paparkan komitmen daerah Anda: apa yang sudah dilakukan dan apa rencana ke depan. Unsur jawaban hanya acuan; juri menilai kedalaman, data, dan kejelasan rencana.</p>
+<div class="grid">
+  <div class="stage">
+    <div class="ptr"></div>
+    <canvas id="wheel" width="960" height="960" aria-label="Roda bentuk dukungan Pemda"></canvas>
+    <button id="spin">PUTAR</button>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>Papan skor</h2>
+      <div id="teams"></div>
+      <p class="turn" id="turn"></p>
+      <button class="ghost" id="reset">Reset skor</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<dialog id="dlg">
+  <div class="hd" id="hd"><h2 id="cat"></h2><div id="timer">90</div></div>
+  <div class="bd">
+    <div id="tag"></div><p id="q"></p>
+    <div id="ans"></div>
+    <div class="row" id="pre"><button class="b rv" id="reveal">Tampilkan unsur jawaban</button></div>
+    <div class="row" id="res"><button class="b ok" id="yes">Benar +10</button><button class="b rv" id="half">Sebagian +5</button><button class="b no" id="nope">Belum tepat</button></div>
+  </div>
+</dialog>
+
+<script>
+const D=[
+{n:"Pembinaan Kelembagaan dan Manajemen PAUD",c:"#e8590c",q:[
+["Capaian dan Rencana","Apa pembinaan kelembagaan dan manajemen PAUD yang sudah Pemda lakukan, dan apa rencana ke depan agar dampaknya lebih terukur?","Sebut kegiatan, jumlah lembaga yang dibina, dan hasilnya dengan data. Rencana memuat target, anggaran, penanggung jawab, dan waktu."],
+["Analisis Hambatan","Jika sebagian PAUD belum memiliki perencanaan dan tata kelola yang baik, apa penyebabnya dari sisi kebijakan daerah, dan komitmen apa yang akan diambil?","Telusuri akar masalah (pembinaan tidak rutin, kapasitas pembina, data lembaga), bukan menyalahkan lembaga. Solusi bersifat sistemik dan punya penanggung jawab."],
+["Komitmen","Regulasi atau kebijakan daerah apa yang sudah atau akan disiapkan agar pembinaan PAUD berkelanjutan dan tidak bergantung pada pergantian pejabat?","Contoh: peraturan kepala daerah, masuk dalam rencana strategis dan rencana kerja, tim pembina yang ditetapkan, serta alokasi tetap dalam anggaran."],
+["Evaluasi","Indikator apa yang dipakai Pemda untuk menilai pembinaan kelembagaan berhasil, dan bagaimana hasilnya dipakai memperbaiki program?","Indikator hasil (mutu manajemen, kesiapan akreditasi), data yang dipantau berkala, dan contoh keputusan yang berubah karena hasil evaluasi."]]},
+{n:"Pengembangan Konten Digital PAUD",c:"#1c7ed6",q:[
+["Capaian dan Rencana","Apa yang sudah Pemda lakukan untuk menyediakan atau mengembangkan konten digital PAUD, dan apa rencana berikutnya?","Jenis konten, sasaran (pendidik, orang tua), jumlah pengguna atau pemanfaatan, lalu rencana lanjutan dengan target dan anggaran."],
+["Analisis Hambatan","Hambatan apa (jaringan, perangkat, kompetensi, konten) yang dihadapi, dan komitmen apa untuk mengatasinya tanpa memperlebar kesenjangan antarwilayah?","Petakan hambatan per wilayah, sediakan alternatif luring atau cetak, tingkatkan kompetensi pendidik, dan tetapkan prioritas wilayah yang tertinggal."],
+["Strategi","Bagaimana Pemda menjamin konten digital sesuai usia anak, kontekstual dengan budaya lokal, dan aman? Siapa yang mengkurasi?","Mekanisme kurasi yang jelas, pelibatan pendidik dan kampus atau komunitas, perlindungan data anak, serta panduan pendampingan bagi orang tua."],
+["Mencipta","Jika diberi anggaran satu tahun, program konten digital PAUD apa yang Anda rancang, dan bagaimana mengukur pemanfaatannya?","Kebutuhan yang dijawab, tahapan produksi, pelatihan pengguna, serta indikator pemanfaatan dan dampak pada praktik pendidik."]]},
+{n:"Fasilitasi Komunitas Belajar PTK PAUD",c:"#2f9e44",q:[
+["Capaian dan Rencana","Apa fasilitasi yang sudah Pemda berikan bagi komunitas belajar PTK PAUD, dan apa rencana agar komunitas tetap aktif, bukan formalitas?","Bentuk fasilitasi, jumlah komunitas dan anggotanya, kegiatan nyata, serta rencana penguatan dengan target dan penggerak."],
+["Analisis","Data atau bukti apa yang menunjukkan komunitas belajar berdampak pada praktik di kelas? Jika belum terlihat, apa perubahan strateginya?","Bukti selain daftar hadir: praktik baik yang dibagikan, perubahan perencanaan belajar, hasil observasi. Strategi diubah berdasarkan temuan."],
+["Komitmen","Dukungan berkelanjutan apa (anggaran, waktu, tempat, pendamping, penghargaan) yang disiapkan Pemda, dan siapa penanggung jawabnya?","Rincian dukungan yang konkret, sumber anggaran, penanggung jawab di Dinas, dan jadwal pemantauan."],
+["Studi Kasus","Untuk wilayah terpencil yang sulit berkumpul, kebijakan dan rencana apa agar PTK PAUD di sana tidak tertinggal?","Kelompok kecil per gugus, pendamping keliling, pertemuan gabungan berkala, dan kegiatan daring ringan yang disesuaikan kondisi."]]},
+{n:"Bimtek/Pelatihan Peningkatan Kapasitas Bidang PAUD",c:"#ae3ec9",q:[
+["Capaian dan Rencana","Pelatihan apa saja yang sudah Pemda selenggarakan bagi PTK PAUD (tema, jumlah peserta, hasil), dan apa rencana berikutnya?","Data kegiatan dan peserta, hasil yang dicapai, dan rencana dengan tema berdasar kebutuhan, target, dan anggaran."],
+["Analisis","Bagaimana Pemda memastikan tema bimtek berangkat dari kebutuhan nyata (hasil evaluasi diri, akreditasi, Rapor Pendidikan), bukan sekadar program rutin?","Proses pemetaan kebutuhan, data yang dipakai, pelibatan lembaga dan pendidik, serta contoh tema yang berubah karena data."],
+["Evaluasi","Bagaimana Pemda mengetahui bimtek mengubah praktik di kelas, dan tindak lanjut apa yang dilakukan setelah pelatihan?","Evaluasi dampak beberapa bulan sesudahnya (observasi, portofolio), pendampingan lanjutan, dan pemanfaatan hasilnya untuk merancang pelatihan berikutnya."],
+["Prioritas","Jika anggaran pelatihan dipotong 30 persen, bagian mana yang dipertahankan, dikurangi, atau diganti pola lain, dan mengapa?","Pilihan harus berargumen: pertahankan yang berdampak besar, ganti dengan pola hemat (komunitas belajar, pelatih penggerak), dan jelaskan risikonya."]]},
+{n:"Sosialisasi dan Advokasi Kebijakan Bidang PAUD",c:"#e03131",q:[
+["Capaian dan Rencana","Sosialisasi dan advokasi apa yang sudah Pemda lakukan terkait kebijakan PAUD (sasaran, saluran, hasil), dan apa rencana ke depan?","Sasaran dan saluran yang dipakai, hasil yang dapat ditunjukkan, serta rencana yang lebih tepat sasaran."],
+["Analisis","Siapa pemangku kepentingan kunci yang perlu diyakinkan (DPRD, Bappeda, kepala desa, orang tua), dan pesan apa untuk masing-masing?","Pemetaan pemangku kepentingan, kepentingan masing-masing, dan pesan berbasis data yang berbeda sesuai audiensnya."],
+["Komitmen","Bagaimana Pemda memastikan kebijakan PAUD masuk dalam dokumen perencanaan dan penganggaran daerah, bukan sekadar imbauan?","Keterkaitan dengan dokumen perencanaan, usulan program dan anggaran yang konkret, serta mekanisme pemantauan pelaksanaannya."],
+["Evaluasi","Bagaimana mengukur keberhasilan advokasi, dan perubahan nyata apa yang sudah terlihat (anggaran, regulasi, partisipasi)?","Indikator yang jelas (alokasi anggaran, regulasi, partisipasi anak dan orang tua), bukti perubahan, dan pelajaran untuk strategi selanjutnya."]]},
+{n:"Pengembangan Karier PTK PAUD",c:"#f08c00",q:[
+["Capaian dan Rencana","Apa yang sudah Pemda lakukan untuk pengembangan karier PTK PAUD (kualifikasi, sertifikasi, penghargaan, kesejahteraan), dan apa rencana ke depan?","Program yang berjalan beserta jumlah penerima, kendala, dan rencana yang sesuai kewenangan daerah dengan target dan anggaran."],
+["Analisis Hambatan","Apa tantangan terbesar dalam kepastian karier PTK PAUD di daerah Anda, dan langkah apa yang dapat ditempuh sesuai kewenangan daerah?","Identifikasi tantangan (status, kualifikasi, anggaran), mana yang menjadi kewenangan daerah, dan langkah serta koordinasi dengan pemerintah di atasnya."],
+["Komitmen","Jika PTK PAUD yang baik berpindah profesi karena kurang kepastian, apa dampaknya bagi layanan, dan kebijakan apa yang disiapkan untuk mempertahankan mereka?","Dampak pada kesinambungan layanan dan mutu, lalu kebijakan retensi: pengakuan, peningkatan kualifikasi, jenjang, dan dukungan kesejahteraan sesuai kemampuan daerah."],
+["Mencipta","Rancang peta jalan karier PTK PAUD tiga tahun: apa tonggak dan dukungan Pemda di setiap tahun?","Tahapan realistis per tahun, bentuk dukungan, penanggung jawab, dan indikator capaian."]]},
+{n:"Rehabilitasi Sarpras dan Utilitas PAUD",c:"#0c8599",q:[
+["Capaian dan Rencana","Rehabilitasi sarpras dan utilitas PAUD apa yang sudah dilakukan (jumlah lembaga, jenis, anggaran), dan apa rencana untuk lembaga yang masih rusak?","Data kondisi dan capaian, kegiatan yang selesai, serta rencana dengan urutan, anggaran, dan target waktu."],
+["Prioritas","Bagaimana Pemda menetapkan prioritas rehabilitasi dan menjelaskannya kepada publik agar adil dan transparan?","Kriteria terbuka (risiko keselamatan, jumlah anak, kelengkapan administrasi, keadilan wilayah), data terverifikasi, dan penyampaian ke publik."],
+["Strategi","Untuk PAUD yang status lahan atau bangunannya belum jelas, apa langkah dan kebijakan daerah agar tetap terlayani sesuai aturan?","Pendataan aset, penelusuran dasar hukum bantuan, koordinasi dengan pengelola aset dan pengawasan, serta alternatif seperti penataan status atau skema bantuan yang sah."],
+["Evaluasi","Bagaimana Pemda memastikan hasil rehabilitasi aman, ramah anak, dan terawat, dan siapa yang bertanggung jawab atas pemeliharaannya?","Pengawasan mutu pekerjaan, serah terima, standar ramah anak, rencana pemeliharaan dengan pembagian peran antara Pemda dan pengelola."]]},
+{n:"Pengadaan Alat Praktik dan Peraga Peserta Didik PAUD",c:"#d6336c",q:[
+["Capaian dan Rencana","Pengadaan alat praktik dan peraga apa yang sudah dilakukan (jenis, sasaran, hasil), dan apa rencana pengadaan berikutnya?","Jenis dan jumlah alat, lembaga sasaran, hasil pemanfaatan, dan rencana berikutnya yang lebih tepat kebutuhan."],
+["Analisis","Bagaimana kebutuhan alat peraga ditetapkan agar sesuai tahap perkembangan dan konteks lokal, serta tidak berakhir di gudang?","Asesmen kebutuhan bersama pendidik, paket dasar plus tambahan sesuai konteks, kesesuaian usia, dan keamanan produk."],
+["Komitmen","Bagaimana Pemda menyertakan pelatihan penggunaan, perawatan, dan pencatatan inventaris dalam paket pengadaan?","Pelatihan pemakaian, panduan perawatan, inventaris yang diperbarui, dan penanggung jawab di tingkat lembaga maupun Dinas."],
+["Evaluasi","Bukti apa yang menunjukkan alat peraga dipakai anak dan berdampak pada kualitas bermain sambil belajar?","Hasil observasi pemakaian, dokumentasi kegiatan anak, umpan balik pendidik, dan perubahan praktik yang terlihat."]]}
+];
+const SH=["Kelembagaan","Konten Digital","Komunitas","Bimtek","Advokasi","Karier PTK","Rehab Sarpras","Alat Peraga"];
+const CATS=D.map((d,i)=>({n:SH[i],f:d.n,q:d.q,c:d.c}));
+const N=CATS.length,SEG=360/N,cv=document.getElementById('wheel'),ctx=cv.getContext('2d');
+function draw(){const s=cv.width,r=s/2;ctx.clearRect(0,0,s,s);
+CATS.forEach((k,i)=>{const a0=(i*SEG-90)*Math.PI/180,a1=((i+1)*SEG-90)*Math.PI/180;
+ctx.beginPath();ctx.moveTo(r,r);ctx.arc(r,r,r-4,a0,a1);ctx.closePath();ctx.fillStyle=k.c;ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=6;ctx.stroke();
+ctx.save();ctx.translate(r,r);ctx.rotate((a0+a1)/2);ctx.textAlign="right";ctx.fillStyle="#fff";ctx.font="700 46px Fredoka, Trebuchet MS, sans-serif";ctx.shadowColor="rgba(0,0,0,.35)";ctx.shadowBlur=6;ctx.fillText(k.n,r-50,20);ctx.restore();});}
+draw();document.fonts&&document.fonts.ready.then(draw);
+
+let teams=Array.from({length:8},(_,i)=>({n:"Tim "+(i+1),s:0})),cur=0,rot=0,busy=false,used={},tm=null,pick=null;
+const $=id=>document.getElementById(id);
+function renderTeams(){$('teams').innerHTML=teams.map((t,i)=>`<div class="team ${i===cur?'on':''}"><input value="${t.n}" aria-label="Nama tim ${i+1}" data-i="${i}"><span class="score">${t.s}</span></div>`).join('');
+$('turn').textContent="Giliran: "+teams[cur].n;
+document.querySelectorAll('.team input').forEach(el=>el.oninput=e=>{teams[e.target.dataset.i].n=e.target.value;$('turn').textContent="Giliran: "+teams[cur].n});}
+renderTeams();
+
+$('spin').onclick=()=>{if(busy)return;busy=true;$('spin').disabled=true;
+rot+=360*5+Math.floor(Math.random()*360);cv.style.transform=`rotate(${rot}deg)`;
+const ms=matchMedia('(prefers-reduced-motion:reduce)').matches?50:5100;
+setTimeout(()=>{const ang=((360-(rot%360))%360);pick=Math.floor(ang/SEG)%N;show(pick)},ms);};
+
+function show(i){const k=CATS[i];const U=k.f;used[U]=used[U]||[];
+let pool=k.q.map((_,j)=>j).filter(j=>!used[U].includes(j));if(!pool.length){used[U]=[];pool=k.q.map((_,j)=>j)}
+const j=pool[Math.floor(Math.random()*pool.length)];used[U].push(j);
+$('hd').style.background=k.c;$('cat').textContent=k.f;$('tag').textContent=k.q[j][0];$('q').textContent=k.q[j][1];$('ans').innerHTML='<b>Unsur jawaban yang kuat</b><br>'+k.q[j][2];
+$('ans').style.display='none';$('pre').style.display='flex';$('res').style.display='none';
+let t=90;$('timer').textContent=t;clearInterval(tm);
+tm=setInterval(()=>{t--;$('timer').textContent=Math.max(t,0);if(t<=0){clearInterval(tm);$('timer').textContent="Waktu habis"}},1000);
+$('dlg').showModal();}
+
+$('reveal').onclick=()=>{clearInterval(tm);$('ans').style.display='block';$('pre').style.display='none';$('res').style.display='flex'};
+function done(p){teams[cur].s+=p;cur=(cur+1)%teams.length;$('dlg').close();renderTeams();busy=false;$('spin').disabled=false}
+$('yes').onclick=()=>done(10);$('half').onclick=()=>done(5);$('nope').onclick=()=>done(0);
+$('dlg').addEventListener('cancel',e=>e.preventDefault());
+$('reset').onclick=()=>{teams.forEach(t=>t.s=0);cur=0;used={};renderTeams()};
+</script>
+</body>
+</html>

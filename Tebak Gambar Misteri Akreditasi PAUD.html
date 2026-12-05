@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tebak Gambar Misteri Akreditasi PAUD</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9EC;--card:#FFFFFF;--ink:#1F2A44;--mute:#5B6682;--teal:#0F766E;--sun:#F5B82E;--coral:#E8604C;--line:#E9DFC6;--tile:#0F766E;--tile-ink:#FFF9EC;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14192B;--card:#1D2540;--ink:#F4EFE0;--mute:#A9B2CC;--teal:#3CC4B5;--sun:#F5B82E;--coral:#FF8A76;--line:#2E3858;--tile:#2A6F6A;--tile-ink:#F4EFE0}}
+:root[data-theme="dark"]{--bg:#14192B;--card:#1D2540;--ink:#F4EFE0;--mute:#A9B2CC;--teal:#3CC4B5;--sun:#F5B82E;--coral:#FF8A76;--line:#2E3858;--tile:#2A6F6A;--tile-ink:#F4EFE0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.5;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:20px 18px 40px}
+h1,h2,.fr{font-family:Fredoka,system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.5rem}
+p{margin:.6em 0}
+.mute{color:var(--mute)}
+.btn{font:inherit;font-family:Fredoka,sans-serif;font-weight:500;font-size:1.1rem;border:0;border-radius:16px;padding:14px 22px;background:var(--teal);color:#fff;cursor:pointer;width:100%;min-height:52px}
+.btn.alt{background:var(--sun);color:#1F2A44}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;margin-top:14px}
+.row .btn{flex:1}
+.dots{display:flex;gap:8px;margin:6px 0 14px}
+.dots i{flex:1;height:8px;border-radius:8px;background:var(--line)}
+.dots i.on{background:var(--teal)}
+.dots i.now{background:var(--sun)}
+.stage{position:relative;aspect-ratio:1;width:100%;border-radius:24px;overflow:hidden;background:var(--card);border:3px solid var(--line)}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.cell{display:flex;align-items:center;justify-content:center;font-size:clamp(3rem,16vw,5.2rem)}
+.tile{background:var(--tile);color:var(--tile-ink);display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-size:2.4rem;border:2px solid var(--bg);transition:transform .45s,opacity .45s}
+.tile.off{transform:scale(.2) rotate(40deg);opacity:0;pointer-events:none}
+.clue{background:var(--card);border-left:6px solid var(--sun);border-radius:12px;padding:12px 16px;margin-top:16px}
+.clue b{font-family:Fredoka,sans-serif}
+.ans{background:var(--card);border:3px solid var(--teal);border-radius:20px;padding:16px 18px;margin-top:16px}
+.ans .fr{color:var(--teal);font-size:1.6rem}
+.tag{display:inline-block;background:var(--sun);color:#1F2A44;border-radius:10px;padding:2px 10px;font-weight:700;font-size:.9rem}
+.disc{border-top:2px dashed var(--line);margin-top:12px;padding-top:10px}
+ul{padding-left:20px;margin:.4em 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <div class="stage" style="aspect-ratio:auto;padding:26px 20px;text-align:center">
+    <div style="font-size:3.4rem" aria-hidden="true">🕵️‍♀️🏫</div>
+    <h1>Tebak Gambar Misteri</h1>
+    <p class="fr" style="font-size:1.2rem;color:var(--teal);margin-top:8px">Akreditasi PAUD</p>
+    <p class="mute">Mengenal komponen mutu PAUD melalui gambar.</p>
+  </div>
+  <div class="clue">
+    <b>Cara main</b>
+    <ul>
+      <li>Ada 5 gambar misteri, masing-masing tertutup 9 kotak.</li>
+      <li>Fasilitator membuka kotak bertahap. Setiap tahap ada petunjuk baru.</li>
+      <li>Peserta berkelompok atau perorangan menebak. Tebakan paling awal yang benar mendapat poin lebih besar (3, 2, 1).</li>
+      <li>Setelah jawaban terbuka, diskusikan 1 pertanyaan singkat.</li>
+    </ul>
+  </div>
+  <div class="row"><button class="btn" id="start">Mulai permainan</button></div>
+</section>
+
+<section id="play" hidden>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <h2 id="title"></h2>
+  <p class="mute" id="step" style="margin-top:4px"></p>
+  <div class="stage" id="stage" style="margin-top:10px"><div class="grid" id="cells"></div><div class="grid" id="tiles"></div></div>
+  <div class="clue" id="clue"></div>
+  <div class="ans" id="ans" hidden></div>
+  <div class="row">
+    <button class="btn alt" id="open">Buka 3 kotak</button>
+    <button class="btn ghost" id="reveal" hidden>Lihat jawaban</button>
+  </div>
+  <div class="row"><button class="btn" id="next" hidden>Gambar berikutnya</button></div>
+</section>
+
+<section id="end" hidden>
+  <div class="stage" style="aspect-ratio:auto;padding:26px 20px;text-align:center">
+    <div style="font-size:3rem" aria-hidden="true">🎉🌟</div>
+    <h2>Mutu PAUD dibangun dari banyak komponen</h2>
+    <p>Guru, APE, anak bermain, dokumen, dan lingkungan sekolah saling terhubung. Semuanya bermuara pada satu tujuan: tumbuh kembang anak yang optimal.</p>
+  </div>
+  <div class="clue"><b>Refleksi penutup</b><p style="margin:.3em 0 0">Komponen mana yang paling siap di lembaga Anda, dan mana yang perlu diperkuat sebelum akreditasi?</p></div>
+  <div class="row"><button class="btn" id="again">Main lagi</button></div>
+</section>
+</main>
+
+<script>
+var R=[
+{t:"Gambar 1",a:"Guru (Pendidik)",k:"Standar Pendidik dan Tenaga Kependidikan",e:["👩‍🏫","📚","✏️","🧑‍🏫","🎓","🍎","📝","💬","🤝"],
+ c:["Aku hadir setiap hari sebelum anak-anak datang.","Aku merancang kegiatan dan mendampingi anak dengan sabar.","Kualifikasi dan kompetensiku terus ditingkatkan lewat pelatihan.","Apa aku? Anak-anak memanggilku Bunda atau Ayah."],
+ d:"Kompetensi apa saja yang perlu dimiliki guru PAUD, dan bagaimana lembaga mendukung pengembangannya?"},
+{t:"Gambar 2",a:"APE (Alat Permainan Edukatif)",k:"Standar Sarana dan Prasarana",e:["🧩","🧱","🎨","🔤","🪀","🥁","🎲","🧸","🔢"],
+ c:["Aku disimpan rapi di rak yang mudah dijangkau anak.","Aku membuat anak belajar warna, bentuk, dan angka tanpa merasa belajar.","Aku harus aman, bersih, dan sesuai usia.","Apa aku? Aku sering disingkat tiga huruf."],
+ d:"Apakah APE di lembaga kita sudah cukup, aman, dan sesuai tahap perkembangan anak?"},
+{t:"Gambar 3",a:"Anak Bermain",k:"Standar Proses Pembelajaran",e:["🧒","👧","🛝","⚽","🪁","🎈","🤸","🎭","🌱"],
+ c:["Aku penuh tawa dan gerak.","Aku bisa terjadi di dalam kelas maupun di halaman.","Lewat aku, anak membangun kemampuan sosial, motorik, dan bahasa.","Apa aku? Di PAUD, inilah cara utama anak belajar."],
+ d:"Bagaimana kita memastikan kegiatan bermain benar-benar bermakna dan terencana?"},
+{t:"Gambar 4",a:"Dokumen",k:"Standar Pengelolaan dan Penilaian",e:["📄","📋","🗂️","📑","✅","🖋️","📁","🧾","📊"],
+ c:["Aku berupa kertas atau berkas digital.","Aku mencatat rencana, pelaksanaan, dan perkembangan anak.","Asesor akan memintaku sebagai bukti.","Apa aku? Contohku: RPPH, catatan anamnesis, laporan perkembangan anak."],
+ d:"Dokumen apa yang sudah lengkap, dan mana yang masih perlu dilengkapi sebelum visitasi?"},
+{t:"Gambar 5",a:"Lingkungan Sekolah",k:"Sarana Prasarana dan Pengelolaan",e:["🏫","🌳","🌻","🚸","🪣","🚰","🌈","🏡","🧼"],
+ c:["Aku terlihat sejak anak masuk gerbang.","Aku harus bersih, aman, dan ramah anak.","Aku mencakup halaman bermain, toilet, dan tempat cuci tangan.","Apa aku? Aku adalah tempat tumbuh bagi semua yang ada di lembaga ini."],
+ d:"Apa satu perbaikan kecil pada lingkungan lembaga yang bisa dilakukan minggu ini?"}
+];
+var i=0,s=0,order=[];
+var $=function(x){return document.getElementById(x)};
+function show(id){["home","play","end"].forEach(function(x){$(x).hidden=x!==id});window.scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
+function load(){
+  var r=R[i];s=0;order=shuffle([0,1,2,3,4,5,6,7,8]);
+  $("title").textContent=r.t+" dari "+R.length;
+  $("cells").innerHTML=r.e.map(function(e){return '<div class="cell">'+e+'</div>'}).join("");
+  $("tiles").innerHTML=r.e.map(function(_,n){return '<div class="tile" id="t'+n+'">?</div>'}).join("");
+  $("dots").innerHTML=R.map(function(_,n){return '<i class="'+(n<i?'on':n===i?'now':'')+'"></i>'}).join("");
+  $("ans").hidden=true;$("next").hidden=true;$("reveal").hidden=true;
+  $("open").hidden=false;$("open").textContent="Buka 3 kotak";
+  upd();
+}
+function upd(){
+  var r=R[i];
+  $("step").textContent=s<3?"Tahap "+(s+1)+" dari 4. Siapa atau apa yang ada di balik gambar?":"Semua kotak terbuka. Tahap 4 dari 4.";
+  $("clue").innerHTML="<b>Petunjuk "+(s+1)+"</b><p style='margin:.3em 0 0'>"+r.c[s]+"</p>";
+  $("clue").hidden=!!$("ans").hidden===false;
+}
+$("open").onclick=function(){
+  for(var n=s*3;n<s*3+3;n++){var t=$("t"+order[n]);t.classList.add("off")}
+  s++;
+  if(s>=3){$("open").hidden=true;$("reveal").hidden=false;$("reveal").className="btn alt"}
+  else $("open").textContent=s===2?"Buka 3 kotak terakhir":"Buka 3 kotak lagi";
+  upd();
+};
+$("reveal").onclick=function(){
+  var r=R[i];
+  $("ans").innerHTML='<div class="fr">'+r.a+'</div><p><span class="tag">Komponen mutu</span> '+r.k+'</p><div class="disc"><b>Diskusi singkat</b><p style="margin:.3em 0 0">'+r.d+'</p></div>';
+  $("ans").hidden=false;$("clue").hidden=true;$("reveal").hidden=true;
+  $("step").textContent="Jawaban";
+  $("next").hidden=false;$("next").textContent=i===R.length-1?"Selesai":"Gambar berikutnya";
+};
+$("next").onclick=function(){if(i===R.length-1){show("end")}else{i++;load();window.scrollTo(0,0)}};
+$("start").onclick=function(){i=0;show("play");load()};
+$("again").onclick=function(){show("home")};
+</script>
+</body>
+</html>
